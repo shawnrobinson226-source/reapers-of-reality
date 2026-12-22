@@ -15,7 +15,7 @@ Static HTML, CSS, and JavaScript.
 
 ## Pages
 
-Live pages (10):
+Site pages (11 when this branch is deployed):
 
 - `index.html`
 - `reality-check.html`
@@ -24,6 +24,7 @@ Live pages (10):
 - `start-here.html`
 - `tools.html`
 - `practices.html`
+- `inner-gap.html`
 - `field-notes.html`
 - `ecosystem.html`
 - `contact.html`
@@ -38,7 +39,7 @@ Shared files: `styles.css`, `script.js`, `sitemap.xml`, `robots.txt`, `CNAME`, `
 
 ## Library
 
-The library (`library.html`) lists six books: The Way of the Reaper, The Book of Becoming, The Reaper's Field Manual, TRUTHCIPHER, The Reapers Black Book, and The Reaper's Codex.
+The library (`library.html`) lists six books: The Way of the Reaper, The Book of Becoming, The Reapers Black Book, TRUTHCIPHER, The Reaper's Field Manual, and The Reaper's Codex.
 
 ## Branch Workflow
 
