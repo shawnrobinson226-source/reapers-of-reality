@@ -9,21 +9,21 @@
   --black: #080808;
   --charcoal: #111111;
   --panel: #0d0d0d;
-  --ash: #6b6b6f;
+  --ash: #9b958c;
   --bone: #ede7dc;
   --bone-soft: #d4cfc4;
-  --gold: #c9a84c;
-  --gold-bright: #e6cf8a;
-  --gold-deep: #8d6e2a;
+  --gold: #bdae96;
+  --gold-bright: #d8cdbc;
+  --gold-deep: #94836b;
   --crimson: #8c1f2a; /* semantic accent only — errors, warnings */
   --border: rgba(107, 107, 111, 0.2);
-  --border-gold: rgba(201, 168, 76, 0.32);
+  --border-gold: rgba(189, 174, 150, 0.52);
 
   --font-body: "EB Garamond", Garamond, "Times New Roman", Georgia, serif;
   --font-display: "EB Garamond", Garamond, "Times New Roman", Georgia, serif;
   --font-ui: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
-  --foil: linear-gradient(180deg, #f3e3b0 0%, #d9b95c 36%, #b08a35 64%, #7d5f22 100%);
+  --foil: linear-gradient(180deg, #e5ddcf 0%, #c4b39a 100%);
 
   --hero-title: clamp(3rem, 6vw, 5.25rem);
   --section-heading: clamp(2rem, 4vw, 2.75rem);
@@ -59,8 +59,8 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(70% 55% at 78% -8%, rgba(201, 168, 76, 0.13), transparent 70%),
-    radial-gradient(55% 45% at 4% 38%, rgba(140, 70, 30, 0.07), transparent 70%),
+    radial-gradient(70% 55% at 78% -8%, rgba(189, 174, 150, 0.055), transparent 70%),
+    radial-gradient(55% 45% at 4% 38%, rgba(132, 101, 79, 0.035), transparent 70%),
     var(--black);
 }
 
@@ -118,7 +118,7 @@ img { max-width: 100%; height: auto; }
   width: 40px;
   height: 40px;
   display: block;
-  filter: drop-shadow(0 0 10px rgba(201, 168, 76, 0.25));
+  filter: drop-shadow(0 0 10px rgba(189, 174, 150, 0.14));
 }
 
 .site-nav {
@@ -184,7 +184,7 @@ img { max-width: 100%; height: auto; }
   content: "";
   position: absolute;
   inset: 8% 6%;
-  background: radial-gradient(closest-side, rgba(201, 168, 76, 0.2), transparent 72%);
+  background: radial-gradient(closest-side, rgba(189, 174, 150, 0.08), transparent 72%);
   filter: blur(30px);
   z-index: 0;
 }
@@ -290,14 +290,14 @@ button.button {
 }
 
 .button.primary {
-  background: linear-gradient(180deg, #e0c36d, #b8932f);
-  color: #120d02;
-  border-color: #d3b25a;
+  background: #bdae96;
+  color: #17130f;
+  border-color: #bdae96;
 }
 
 .button.primary:hover {
-  background: linear-gradient(180deg, #ecd486, #c9a43e);
-  color: #120d02;
+  background: #d0c3ad;
+  color: #17130f;
   transform: translateY(-1px);
 }
 
@@ -422,7 +422,7 @@ button.button {
   border-color: var(--book-accent, var(--gold));
   box-shadow:
     0 26px 60px rgba(0, 0, 0, 0.6),
-    0 0 46px color-mix(in srgb, var(--book-accent, #c9a84c) 42%, transparent);
+    0 0 46px color-mix(in srgb, var(--book-accent, #bdae96) 42%, transparent);
 }
 
 /* ---------- library (book cards) ---------- */
@@ -467,7 +467,7 @@ button.button {
 .book-card-final img {
   display: block;
   width: 100%;
-  border: 1px solid color-mix(in srgb, var(--book-accent) 50%, rgba(201, 168, 76, 0.3));
+  border: 1px solid color-mix(in srgb, var(--book-accent) 50%, rgba(189, 174, 150, 0.3));
   box-shadow:
     0 30px 70px rgba(0, 0, 0, 0.55),
     0 0 70px color-mix(in srgb, var(--book-accent) 26%, transparent);
@@ -528,12 +528,12 @@ button.button {
 .book-buy .button { min-height: 46px; }
 
 /* per-book accents, sampled from the cover art — scoped to book cards/tiles only */
-[data-book="way-of-the-reaper"]  { --book-accent: #d08a2e; }
-[data-book="book-of-becoming"]   { --book-accent: #4a8a86; }
-[data-book="field-manual"]       { --book-accent: #b25a2a; }
-[data-book="truthcipher"]        { --book-accent: #3e72bd; }
-[data-book="black-book"]         { --book-accent: #c8452b; }
-[data-book="codex"]              { --book-accent: #3f8a5a; }
+[data-book="way-of-the-reaper"]  { --book-accent: #be9e77; }
+[data-book="book-of-becoming"]   { --book-accent: #86a69f; }
+[data-book="field-manual"]       { --book-accent: #bc9075; }
+[data-book="truthcipher"]        { --book-accent: #8aa0bf; }
+[data-book="black-book"]         { --book-accent: #bb857c; }
+[data-book="codex"]              { --book-accent: #86a58d; }
 
 /* ---------- single-book hero / legacy book page parts ---------- */
 
@@ -612,7 +612,7 @@ textarea:focus, input:focus {
   border-top: 1px solid var(--border);
   color: var(--bone-soft);
   text-align: center;
-  background: linear-gradient(180deg, transparent, rgba(201, 168, 76, 0.04));
+  background: linear-gradient(180deg, transparent, rgba(189, 174, 150, 0.025));
 }
 
 .footer-inner {
