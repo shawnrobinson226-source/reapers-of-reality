@@ -754,3 +754,201 @@ textarea:focus, input:focus {
   * { transition: none !important; }
   .cover-tile:hover { transform: none; }
 }
+
+/* ---------- Reapers visual depth: cover-derived accent architecture ---------- */
+/* Keep the bronze brand core constant; individual chapters borrow subtle
+   secondary tones already present in the six-book library. */
+:root {
+  --page-accent: #c8ab72;
+}
+body[data-page="reality-check"] { --page-accent: #86a69f; }
+body[data-page="tools"]         { --page-accent: #8aa0bf; }
+body[data-page="practices"]     { --page-accent: #86a58d; }
+body[data-page="field-notes"]   { --page-accent: #bc9075; }
+body[data-page="ecosystem"]     { --page-accent: #8aa0bf; }
+body[data-page="inner-gap"]     { --page-accent: #be9e77; }
+body[data-page="start-here"]    { --page-accent: #be9e77; }
+body[data-page="contact"]       { --page-accent: #be9e77; }
+
+.site-header {
+  background: linear-gradient(180deg, rgba(19, 17, 15, 0.95), rgba(8, 8, 8, 0.91));
+  border-bottom-color: color-mix(in srgb, var(--heading-accent) 26%, transparent);
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 82% 34%, color-mix(in srgb, var(--page-accent) 12%, transparent), transparent 55%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.018), transparent 72%);
+}
+
+.hero:not(.hero-home)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 15% var(--gutter) auto auto;
+  width: clamp(210px, 36vw, 440px);
+  aspect-ratio: 1;
+  background: url("assets/brand/rr-mark-512.png") center / contain no-repeat;
+  opacity: 0.075;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  bottom: 0;
+  left: var(--gutter);
+  right: var(--gutter);
+  height: 1px;
+  background: linear-gradient(90deg, var(--heading-accent), color-mix(in srgb, var(--page-accent) 28%, transparent) 42%, transparent 90%);
+  opacity: 0.53;
+}
+
+.hero .eyebrow,
+.content-section .eyebrow { color: var(--page-accent); }
+.hero .eyebrow::after,
+.content-section .eyebrow::after {
+  background: linear-gradient(90deg, var(--page-accent), transparent);
+}
+
+.hero-logo::before {
+  background: radial-gradient(closest-side, rgba(190, 145, 89, 0.15), transparent 74%);
+}
+
+.button.primary {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--page-accent) 38%, #d5c8b5), #bdae96);
+  border-color: color-mix(in srgb, var(--page-accent) 55%, #bdae96);
+}
+.button.primary:hover {
+  background: color-mix(in srgb, var(--page-accent) 24%, #e5ddcf);
+}
+.button.secondary,
+.card button:not(.primary) {
+  border-color: color-mix(in srgb, var(--page-accent) 72%, #24211d);
+}
+.button.secondary:hover,
+.card button:not(.primary):hover {
+  border-color: var(--page-accent);
+  color: var(--bone);
+}
+:focus-visible { outline-color: var(--page-accent); }
+textarea, input[type="text"], input:not([type]) {
+  border-color: color-mix(in srgb, var(--page-accent) 75%, #24211d);
+}
+textarea:focus, input:focus {
+  border-color: var(--page-accent);
+  box-shadow: 0 0 0 1px var(--page-accent);
+}
+
+main > .content-section {
+  position: relative;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--page-accent) 3.5%, transparent), transparent 76%);
+}
+main > .content-section::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  top: 34px;
+  height: 1px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--page-accent) 43%, transparent), color-mix(in srgb, var(--page-accent) 13%, transparent) 52%, transparent);
+}
+main > .hero + .content-section::before { display: none; }
+.content-section h2 {
+  color: var(--bone);
+}
+.content-section h2[id] {
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.35);
+}
+
+.diagram-wrap {
+  background:
+    radial-gradient(ellipse at 48% 0%, color-mix(in srgb, var(--page-accent) 7%, transparent), transparent 72%),
+    linear-gradient(180deg, #171715, #0c0c0b);
+  border-color: color-mix(in srgb, var(--page-accent) 41%, #171513);
+}
+.diagram-caption { color: #b4ada2; }
+
+.card {
+  border-color: color-mix(in srgb, var(--page-accent) 21%, #161513);
+  border-top-color: color-mix(in srgb, var(--page-accent) 64%, #161513);
+  background:
+    radial-gradient(ellipse at top left, color-mix(in srgb, var(--page-accent) 8%, transparent), transparent 70%),
+    linear-gradient(150deg, #191918, #0d0d0c);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.25);
+}
+.card h3 { color: var(--page-accent); }
+.card.focus-card {
+  border-left: 2px solid var(--heading-accent);
+  border-top-color: var(--heading-accent);
+  background:
+    radial-gradient(ellipse at top left, rgba(200, 171, 114, 0.12), transparent 72%),
+    linear-gradient(150deg, #1d1a15, #10100e);
+}
+.card.focus-card h3 { color: var(--heading-accent); }
+
+.field-label {
+  color: var(--page-accent);
+  font-weight: 600;
+}
+.practice-callout {
+  border-left: 2px solid var(--heading-accent);
+  padding: 0.75rem 1rem;
+  color: var(--bone);
+  background: linear-gradient(90deg, rgba(200, 171, 114, 0.085), color-mix(in srgb, var(--page-accent) 3%, transparent) 72%, transparent);
+}
+.practice-callout .field-label { color: var(--heading-accent); }
+
+.book-card,
+.book-card-final {
+  border-top-color: color-mix(in srgb, var(--book-accent) 75%, #141414);
+  box-shadow: 0 20px 52px rgba(0, 0, 0, 0.28);
+}
+.book-card .book-purpose { color: var(--book-accent) !important; }
+
+.contact-categories {
+  max-width: 760px;
+  border-left: 2px solid var(--page-accent);
+  padding: 1.2rem clamp(18px, 3vw, 32px);
+  background: linear-gradient(115deg, rgba(190, 158, 119, 0.09), #0e0e0d 70%);
+}
+.contact-categories h3 {
+  margin: 0 0 0.45rem;
+  color: var(--page-accent);
+  font-size: 1.45rem;
+}
+.contact-categories p {
+  color: var(--bone-soft);
+  margin: 0 0 1.25rem;
+}
+.contact-categories p:last-child { margin-bottom: 0; }
+.contact-categories p + h3 {
+  border-top: 1px solid color-mix(in srgb, var(--page-accent) 28%, transparent);
+  padding-top: 1.1rem;
+}
+
+#recorded-card { border-top-color: #86a58d; }
+#recorded-card h3 { color: #a4bba8; }
+#acknowledged-card { border-top-color: #bc9075; }
+#acknowledged-card h3 { color: #d0a78c; }
+
+.site-footer {
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(200, 171, 114, 0.07), transparent 65%),
+    linear-gradient(180deg, #0d0d0c, #10100e);
+  border-top-color: color-mix(in srgb, var(--page-accent) 30%, transparent);
+}
+
+@media (max-width: 768px) {
+  .hero:not(.hero-home)::before {
+    width: clamp(160px, 48vw, 300px);
+    inset: 12% var(--gutter) auto auto;
+    opacity: 0.055;
+  }
+  main > .content-section::before { top: 22px; }
+  .practice-callout { padding: 0.7rem 0.8rem; }
+}
