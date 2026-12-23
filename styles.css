@@ -15,6 +15,7 @@
   --gold: #bdae96;
   --gold-bright: #d8cdbc;
   --gold-deep: #94836b;
+  --heading-accent: #c8ab72;
   --crimson: #8c1f2a; /* semantic accent only — errors, warnings */
   --border: rgba(107, 107, 111, 0.2);
   --border-gold: rgba(189, 174, 150, 0.52);
@@ -230,6 +231,11 @@ h1 {
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+.heading-accent {
+  color: var(--heading-accent);
+  -webkit-text-fill-color: currentColor;
 }
 
 h2, h3 {
