@@ -791,7 +791,7 @@ body[data-page="contact"]       { --page-accent: #be9e77; }
   inset: 15% var(--gutter) auto auto;
   width: clamp(210px, 36vw, 440px);
   aspect-ratio: 1;
-  background: url("assets/brand/rr-mark-512.png") center / contain no-repeat;
+  background: url("assets/brand/rr-mark-forged.svg") center / contain no-repeat;
   opacity: 0.075;
 }
 
