@@ -24,6 +24,25 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Tools-only layout: approved Stand Within artwork, existing page copy unchanged. */
+    body[data-page="tools"] .family-tool { display: flow-root; }
+    body[data-page="tools"] .family-tool-art {
+      float: right;
+      width: clamp(170px, 27vw, 270px);
+      height: clamp(170px, 27vw, 270px);
+      margin: 0 0 1.2rem 2rem;
+      position: relative;
+      display: block;
+      background: radial-gradient(ellipse at 50% 45%, #24221e, #111111 67%);
+      border: 1px solid #6d5b3b;
+      border-radius: 12px;
+    }
+    body[data-page="tools"] .family-tool-art img { position: absolute; inset: 6%; display: block; width: 88%; height: 88%; object-fit: contain; }
+    @media (max-width: 768px) {
+      body[data-page="tools"] .family-tool-art { float: none; width: min(100%, 190px); height: 190px; margin: 0 auto 1.1rem; }
+    }
+  </style>
 </head>
 <body data-page="tools">
   <header class="site-header">
@@ -66,10 +85,11 @@
       </div>
     </section>
 
-    <section class="content-section" aria-labelledby="scythe">
+    <section class="content-section family-tool" aria-labelledby="scythe">
       <p class="eyebrow">Tool one</p>
 
       <h2 id="scythe" class="hero-subline">The Scythe</h2>
+      <figure class="family-tool-art" aria-hidden="true"><img src="assets/reaper-tools/scythe.png" alt="" loading="lazy" decoding="async" /></figure>
 
       <p class="hero-copy">
         <strong class="field-label">Meaning:</strong> discernment through decisive separation. The Scythe does not destroy — it separates what belongs from what no longer does, the way a farmer separates grain from chaff.
@@ -88,10 +108,11 @@
       </p>
     </section>
 
-    <section class="content-section" aria-labelledby="eight-ball">
+    <section class="content-section family-tool" aria-labelledby="eight-ball">
       <p class="eyebrow">Tool two</p>
 
       <h2 id="eight-ball" class="hero-subline">The Eight Ball</h2>
+      <figure class="family-tool-art" aria-hidden="true"><img src="assets/reaper-tools/eight-ball.webp" alt="" loading="lazy" decoding="async" /></figure>
 
       <p class="hero-copy">
         <strong class="field-label">Meaning:</strong> disciplined intuition. It does not reveal the future — it reveals the present, once the mind has become quiet enough to hear the first honest answer before fear starts negotiating.
@@ -110,10 +131,11 @@
       </p>
     </section>
 
-    <section class="content-section" aria-labelledby="crystal-ball">
+    <section class="content-section family-tool" aria-labelledby="crystal-ball">
       <p class="eyebrow">Tool three</p>
 
       <h2 id="crystal-ball" class="hero-subline">The Crystal Ball</h2>
+      <figure class="family-tool-art" aria-hidden="true"><img src="assets/reaper-tools/crystal-ball.webp" alt="" loading="lazy" decoding="async" /></figure>
 
       <p class="hero-copy">
         <strong class="field-label">Meaning:</strong> long-range consequence. It does not predict tomorrow — it reveals the direction that today's repeated decisions are quietly building.
@@ -132,10 +154,11 @@
       </p>
     </section>
 
-    <section class="content-section" aria-labelledby="hourglass">
+    <section class="content-section family-tool" aria-labelledby="hourglass">
       <p class="eyebrow">Tool four</p>
 
       <h2 id="hourglass" class="hero-subline">The Hourglass</h2>
+      <figure class="family-tool-art" aria-hidden="true"><img src="assets/reaper-tools/hourglass.webp" alt="" loading="lazy" decoding="async" /></figure>
 
       <p class="hero-copy">
         <strong class="field-label">Meaning:</strong> irreversible time. It does not create urgency — it reveals what was always true: every grain falls whether you notice or not.
@@ -154,10 +177,11 @@
       </p>
     </section>
 
-    <section class="content-section" aria-labelledby="eleven-eleven">
+    <section class="content-section family-tool" aria-labelledby="eleven-eleven">
       <p class="eyebrow">Tool five</p>
 
       <h2 id="eleven-eleven" class="hero-subline">11:11</h2>
+      <figure class="family-tool-art" aria-hidden="true"><img src="assets/reaper-tools/eleven-eleven.webp" alt="" loading="lazy" decoding="async" /></figure>
 
       <p class="hero-copy">
         <strong class="field-label">Meaning:</strong> awakened attention. The number carries no power — the pause it creates does. For one moment, routine breaks and awareness replaces momentum.
@@ -176,10 +200,11 @@
       </p>
     </section>
 
-    <section class="content-section" aria-labelledby="thirteen">
+    <section class="content-section family-tool" aria-labelledby="thirteen">
       <p class="eyebrow">Tool six</p>
 
       <h2 id="thirteen" class="hero-subline">Thirteen</h2>
+      <figure class="family-tool-art" aria-hidden="true"><img src="assets/reaper-tools/thirteen.webp" alt="" loading="lazy" decoding="async" /></figure>
 
       <p class="hero-copy">
         <strong class="field-label">Meaning:</strong> initiation. Every meaningful beginning quietly requires an ending — something is left behind so something can be carried forward.
@@ -198,10 +223,11 @@
       </p>
     </section>
 
-    <section class="content-section" aria-labelledby="flame">
+    <section class="content-section family-tool" aria-labelledby="flame">
       <p class="eyebrow">Tool seven</p>
 
       <h2 id="flame" class="hero-subline">The Flame</h2>
+      <figure class="family-tool-art" aria-hidden="true"><img src="assets/reaper-tools/flame.webp" alt="" loading="lazy" decoding="async" /></figure>
 
       <p class="hero-copy">
         <strong class="field-label">Meaning:</strong> sustained attention. Whatever receives your attention gradually shapes perception, perception shapes decision, and decision becomes character.
