@@ -4,15 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Reality Check | Reapers of Reality</title>
-    <meta name="description" content="Reality Check: describe a situation, reaction, or decision, see the pattern loop underneath it, and choose one concrete action." />
+    <meta name="description" content="Reality Check: describe a situation, reaction, or decision, consider a possible pattern, and choose what to do next." />
   <meta property="og:title" content="Reality Check | Reapers of Reality" />
-  <meta property="og:description" content="Reality Check: describe a situation, reaction, or decision, see the pattern loop underneath it, and choose one concrete action." />
+  <meta property="og:description" content="Reality Check: describe a situation, reaction, or decision, consider a possible pattern, and choose what to do next." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://reaperofreality.com/reality-check.html" />
   <meta property="og:site_name" content="Reapers of Reality" />
   <meta property="og:image" content="https://reaperofreality.com/assets/brand/og-image.jpg" />
   <meta name="twitter:title" content="Reality Check | Reapers of Reality" />
-  <meta name="twitter:description" content="Reality Check: describe a situation, reaction, or decision, see the pattern loop underneath it, and choose one concrete action." />
+  <meta name="twitter:description" content="Reality Check: describe a situation, reaction, or decision, consider a possible pattern, and choose what to do next." />
   <meta name="twitter:image" content="https://reaperofreality.com/assets/brand/og-image.jpg" />
   <link rel="canonical" href="https://reaperofreality.com/reality-check.html" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -74,7 +74,7 @@
         </div>
         <div class="card">
           <h3>3. Choose one move</h3>
-          <p>Clarity is not complete until it creates action.</p>
+          <p>You can act, wait, ask, or leave the choice open.</p>
         </div>
       </div>
     </section>
@@ -102,13 +102,14 @@
     <section id="reality-output" class="content-section" hidden>
       <div class="grid two-column">
         <div class="card">
-          <h3>What Happened</h3>
-          <p>Something is pressing on you. That pressure is real. What it means is still being examined.</p>
+          <h3>Your moment</h3>
+          <p>Only you know what happened. Separate what you observed from the meaning you gave it.</p>
         </div>
 
         <div class="card">
-          <h3>What the Mirror Sees</h3>
-          <p><strong id="pattern-name">Avoidance Loop</strong></p>
+          <h3>Possible pattern</h3>
+          <p><strong id="pattern-name">No suggestion yet</strong></p>
+          <p class="family-note">A local keyword match offers a possible pattern to consider, not a diagnosis or verdict. You decide whether it fits.</p>
           <p id="pattern-copy"></p>
         </div>
 
@@ -131,7 +132,7 @@
         <div class="card focus-card">
           <h3>Deliberate Choice</h3>
           <p><strong>Commit / Decline.</strong></p>
-          <p>Do not leave the loop open.</p>
+          <p>Choose whether to name an action now, or leave it open.</p>
           <div style="display:flex; gap:1rem; margin-top:1rem; flex-wrap:wrap; align-items:center;">
             <button id="commit-choice" class="button primary" type="button">Commit</button>
             <button id="decline-choice" class="button secondary" type="button">Decline</button>
@@ -140,7 +141,7 @@
 
         <div id="one-action-card" class="card" hidden style="display:none;">
           <h3>Next Action</h3>
-          <p>Name your next move. Seven words or fewer.</p>
+          <p>Name a next move in your own words. You can act, wait or ask.</p>
           <input id="one-action" placeholder="Example: Publish the page today." style="width:100%; padding:1rem; font-size:1rem;" />
           <div style="display:flex; gap:1rem; margin-top:1rem; flex-wrap:wrap;">
             <button id="commit-action" type="button">Commit Action</button>
@@ -148,14 +149,26 @@
         </div>
 
         <div id="recorded-card" class="card" hidden>
-          <h3>Pattern Interrupted</h3>
-          <p id="action-result" hidden>Reality recognized. Deliberate action selected. The next decision belongs to you.</p>
+          <h3>Action named</h3>
+          <p id="action-result" hidden>You named a next action. What you do next belongs to you.</p>
+          <div class="family-handoff">
+            <p class="eyebrow">Stand Within</p>
+            <p>Reality Check helps you recognize the moment. Stand Within gives you room to explore it, make your own choice, and return later to see what happened.</p>
+            <p class="family-note">Optional. This opens a separate app. Your words are not transferred.</p>
+            <a class="button primary family-action" href="https://standwithin.reaperofreality.com/" rel="noreferrer" referrerpolicy="no-referrer">Continue to Stand Within</a>
+          </div>
           <button data-reset-check type="button">Reset / Start Over</button>
         </div>
 
         <div id="acknowledged-card" class="card" hidden>
-          <h3>Loop Left Open</h3>
-          <p id="decline-result" hidden>No action selected. The loop remains active.</p>
+          <h3>No action selected</h3>
+          <p id="decline-result" hidden>You did not select an action. You can return to your choice when you wish.</p>
+          <div class="family-handoff">
+            <p class="eyebrow">Stand Within</p>
+            <p>Reality Check helps you recognize the moment. Stand Within gives you room to explore it, make your own choice, and return later to see what happened.</p>
+            <p class="family-note">Optional. This opens a separate app. Your words are not transferred.</p>
+            <a class="button primary family-action" href="https://standwithin.reaperofreality.com/" rel="noreferrer" referrerpolicy="no-referrer">Continue to Stand Within</a>
+          </div>
           <button data-reset-check type="button">Reset / Start Over</button>
         </div>
       </div>
@@ -247,10 +260,10 @@
     ];
 
     const defaultPattern = {
-      name: "Distortion Loop",
-      sees: "You may be inside a story that feels complete but has not been separated from reality yet.",
-      reality: "Something happened. What it means still needs to be examined.",
-      interruption: "Do not obey the first story automatically."
+      name: "No keyword match",
+      sees: "No matching words were found. This does not mean you have or do not have a pattern.",
+      reality: "Consider what was observable and what meaning you assigned.",
+      interruption: "Leave the choice open if you have not decided."
     };
 
     function classify(value) {

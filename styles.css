@@ -997,3 +997,13 @@ body[data-page="inner-gap"] .gap-map {
   .gap-evidence .evidence-symbol {grid-column:1;grid-row:1/4;align-self:center;}
   .gap-evidence strong,.gap-evidence span:last-child{grid-column:2;}
 }
+
+
+/* Stand Within optional handoff; private integration draft. */
+.family-ecosystem .eyebrow, .family-handoff .eyebrow { color: #d1b477; }
+.family-handoff { margin: 1.15rem 0; padding: 1rem; border: 1px solid #8b764d; background: #101110; border-radius: 8px; }
+.family-handoff p { margin: 0 0 .7rem; }
+.family-note { color: #d4cfc4; }
+.family-handoff .family-action, .family-ecosystem .family-action { border-color: #d1b477; color: #ece9e1; background: #171610; }
+.family-handoff .family-action:focus-visible, .family-ecosystem .family-action:focus-visible { outline: 2px solid #f5d9a4; outline-offset: 4px; }
+@media (max-width: 768px) { .family-handoff { padding: .8rem; } }
