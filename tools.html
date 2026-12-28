@@ -45,15 +45,16 @@
   </style>
 </head>
 <body data-page="tools">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="Reapers of Reality — home">
       <img class="brand-mark" src="assets/brand/rr-mark-forged.svg" width="40" height="40" alt="" />
       <span>REAPERS OF REALITY</span>
     </a>
 
-    <button class="menu-toggle" aria-label="Open navigation">☰</button>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="site-navigation" aria-expanded="false">☰</button>
 
-    <nav class="site-nav">
+    <nav id="site-navigation" class="site-nav" aria-label="Primary navigation">
       <a href="index.html">Home</a>
       <a href="reality-check.html">Reality Check</a>
       <a href="library.html">Library</a>
@@ -65,7 +66,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <section class="hero">
       <p class="eyebrow">Tools</p>
 

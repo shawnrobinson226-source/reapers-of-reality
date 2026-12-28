@@ -26,15 +26,16 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body data-page="reality-check">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="Reapers of Reality — home">
       <img class="brand-mark" src="assets/brand/rr-mark-forged.svg" width="40" height="40" alt="" />
       <span>REAPERS OF REALITY</span>
     </a>
 
-    <button class="menu-toggle" aria-label="Open navigation">☰</button>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="site-navigation" aria-expanded="false">☰</button>
 
-    <nav class="site-nav">
+    <nav id="site-navigation" class="site-nav" aria-label="Primary navigation">
       <a href="index.html">Home</a>
       <a href="reality-check.html" aria-current="page">Reality Check</a>
       <a href="library.html">Library</a>
@@ -46,12 +47,12 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <section class="hero">
       <p class="eyebrow">REAPERS OF REALITY</p>
       <h1><span class="heading-accent">REALITY</span> CHECK</h1>
       <p class="hero-copy">
-        Most people react to the story. Reality begins when you can see the loop underneath it.
+        Pause with a moment. Examine what happened, what you made of it, and what is available now.
       </p>
       <div class="hero-actions">
         <a class="button secondary" href="#check">Begin the Check</a>
@@ -68,11 +69,11 @@
       <div class="grid three-column">
         <div class="card">
           <h3>1. Name the moment</h3>
-          <p>Write what is happening without trying to make it perfect.</p>
+          <p>Write what is happening, or leave the field empty and use the prompts privately.</p>
         </div>
         <div class="card">
           <h3>2. Separate reality from story</h3>
-          <p>The goal is not comfort. The goal is clearer contact with what is true.</p>
+          <p>Distinguish what you observed from what you inferred. Leave uncertainty open.</p>
         </div>
         <div class="card">
           <h3>3. Choose one move</h3>
@@ -88,47 +89,50 @@
       </div>
 
       <div class="card">
+        <label class="reflection-label" for="reality-input">Your moment (optional)</label>
+        <p id="moment-help" class="family-note">The prompts are the same for everyone. This page does not analyze your words or assign a pattern.</p>
         <textarea
           id="reality-input"
           rows="7"
+          aria-describedby="moment-help privacy-note"
+          autocomplete="off"
           placeholder="Describe the situation, reaction, decision, or loop you are facing."
           style="width:100%; padding:1rem; font-size:1rem;"
         ></textarea>
 
         <div class="hero-actions">
-          <button id="reality-button" class="button primary">See Clearly</button>
+          <button id="reality-button" class="button primary">Reflect on this moment</button>
         </div>
       </div>
     </section>
 
-    <section id="reality-output" class="content-section" hidden>
+    <section id="reality-output" class="content-section" aria-labelledby="reflection-heading" hidden>
+      <h2 id="reflection-heading" tabindex="-1">Questions to consider</h2>
       <div class="grid two-column">
         <div class="card">
           <h3>Your moment</h3>
-          <p>Only you know what happened. Separate what you observed from the meaning you gave it.</p>
+          <p>What did you observe? What did you infer? What information is missing? Other people may have relevant evidence you do not yet have.</p>
         </div>
 
         <div class="card">
-          <h3>Possible pattern</h3>
-          <p><strong id="pattern-name">No suggestion yet</strong></p>
-          <p class="family-note">A local keyword match offers a possible pattern to consider, not a diagnosis or verdict. You decide whether it fits.</p>
-          <p id="pattern-copy"></p>
+          <h3>Is anything recurring?</h3>
+          <p>A single moment does not establish a pattern. If something seems familiar, compare it with other occasions and consider what differs. It is fine if no pattern fits.</p>
         </div>
 
         <div class="card">
           <h3>The Pattern Loop</h3>
           <p><strong>Event → Interpretation → State → Action → Reinforcement</strong></p>
-          <p>The Gap lives between state and action. That is where the old loop can be interrupted.</p>
+          <p>This is one model of recurring behavior, not a test of every situation. The Gap is room for interruption before automatic action, where that room is available.</p>
         </div>
 
         <div class="card">
           <h3>Reality</h3>
-          <p id="reality-copy">The situation is not automatically failure. It may simply be unfinished, untested, or uncomfortable.</p>
+          <p id="reality-copy">What conditions and constraints are actually present? Separate what you control, what you can influence, and what you cannot change now.</p>
         </div>
 
         <div class="card focus-card">
           <h3>The Gap</h3>
-          <p id="interruption-copy">Refinement can improve the work. It cannot replace exposure.</p>
+          <p id="interruption-copy">If there is room to pause, what would help you examine the moment before responding? Waiting, asking, seeking support, or taking a small action may each fit different conditions.</p>
         </div>
 
         <div class="card focus-card">
@@ -141,18 +145,21 @@
           </div>
         </div>
 
-        <div id="one-action-card" class="card" hidden style="display:none;">
+        <div id="one-action-card" class="card" hidden>
           <h3>Next Action</h3>
           <p>Name a next move in your own words. You can act, wait or ask.</p>
-          <input id="one-action" placeholder="Example: Publish the page today." style="width:100%; padding:1rem; font-size:1rem;" />
+          <label class="reflection-label" for="one-action">Your next move</label>
+          <input id="one-action" aria-describedby="action-help action-error" autocomplete="off" placeholder="Example: Ask for the missing information." style="width:100%; padding:1rem; font-size:1rem;" />
+          <p id="action-help" class="family-note">Naming a move is an intention, not evidence that it has happened.</p>
+          <p id="action-error" role="alert" hidden>Name a next move, or choose Decline to leave it open.</p>
           <div style="display:flex; gap:1rem; margin-top:1rem; flex-wrap:wrap;">
-            <button id="commit-action" type="button">Commit Action</button>
+            <button id="commit-action" class="button primary" type="button">Commit Action</button>
           </div>
         </div>
 
         <div id="recorded-card" class="card" hidden>
-          <h3>Action named</h3>
-          <p id="action-result" hidden>You named a next action. What you do next belongs to you.</p>
+          <h3 id="action-heading" tabindex="-1">Action named</h3>
+          <p id="action-result">You have named an intention. After you act, return to what happened: examine the evidence and revise the choice if needed.</p>
           <div class="family-handoff">
             <p class="eyebrow">Stand Within</p>
             <p>Reality Check helps you recognize the moment. Stand Within gives you room to explore it, make your own choice, and return later to see what happened.</p>
@@ -163,8 +170,8 @@
         </div>
 
         <div id="acknowledged-card" class="card" hidden>
-          <h3>No action selected</h3>
-          <p id="decline-result" hidden>You did not select an action. You can return to your choice when you wish.</p>
+          <h3 id="decline-heading" tabindex="-1">Choice left open</h3>
+          <p id="decline-result">You can pause here, return later, or continue reflecting. No judgment follows from leaving this choice open.</p>
           <div class="family-handoff">
             <p class="eyebrow">Stand Within</p>
             <p>Reality Check helps you recognize the moment. Stand Within gives you room to explore it, make your own choice, and return later to see what happened.</p>
@@ -182,9 +189,15 @@
         <h2>Reality Discernment is the practice of seeing clearly before reacting.</h2>
       </div>
       <p>
-        The work is simple: notice the reaction, identify the loop, separate fact from story,
-        interrupt the automatic loop, and choose one concrete action.
+        Notice what may be operating, examine your interpretation, and consider an available response.
+        An insight is a starting point for examination. Action, evidence, review, and correction carry the work forward.
       </p>
+    </section>
+    <section class="content-section" aria-labelledby="privacy-heading">
+      <h2 id="privacy-heading" class="hero-subline">Privacy and use</h2>
+      <p id="privacy-note" class="family-note">Reality Check keeps entries in this page while it is open. The page does not save or send your writing. Reset clears both fields. Browser form recovery, extensions, or someone using your device may still expose it; avoid entering sensitive details on a shared device. The site loads fonts from Google and ordinary page requests reach the hosting service.</p>
+      <p class="family-note">Stand Within is a separate app with its own privacy information. Opening it here transfers no writing. Its entries stay in this browser as plaintext, and backups are not automatic. Clearing browser data, ending a private session, or changing browser or device may remove access. Device-only storage does not make a shared device private. Read its information before keeping anything there.</p>
+      <p class="family-note">These prompts are educational reflection, not diagnosis, treatment, or professional advice. They do not establish what is true about you or guarantee an outcome.</p>
     </section>
   </main>
 
@@ -212,135 +225,66 @@
 
   <script src="script.js"></script>
   <script>
-    const button = document.getElementById("reality-button");
-    const output = document.getElementById("reality-output");
     const input = document.getElementById("reality-input");
-    const patternName = document.getElementById("pattern-name");
-    const patternCopy = document.getElementById("pattern-copy");
-    const realityCopy = document.getElementById("reality-copy");
-    const interruptionCopy = document.getElementById("interruption-copy");
-    const commitChoice = document.getElementById("commit-choice");
-    const declineChoice = document.getElementById("decline-choice");
-    const oneActionCard = document.getElementById("one-action-card");
+    const output = document.getElementById("reality-output");
     const oneAction = document.getElementById("one-action");
-    const commitAction = document.getElementById("commit-action");
-    const recordedCard = document.getElementById("recorded-card");
-    const acknowledgedCard = document.getElementById("acknowledged-card");
-    const actionResult = document.getElementById("action-result");
-    const declineResult = document.getElementById("decline-result");
-    const resetButtons = document.querySelectorAll("[data-reset-check]");
-
-    const patterns = [
-      {
-        keywords: ["delay", "waiting", "not ready", "perfect", "fixing", "polish", "unfinished", "avoid", "avoiding", "later", "procrastinate", "hide", "stall", "not finished", "not good enough"],
-        name: "Avoidance Loop",
-        sees: "You may be refining, delaying, or circling the work instead of letting it meet reality.",
-        reality: "The situation is not automatically failure. It may simply be unfinished, untested, or uncomfortable.",
-        interruption: "Refinement can improve the work. It cannot replace exposure."
-      },
-      {
-        keywords: ["angry", "mad", "fight", "argument", "reacted", "rage", "triggered", "defensive", "snapped", "impulse", "emotional", "hurt", "upset"],
-        name: "Reaction Loop",
-        sees: "You may be obeying the first emotional surge instead of seeing the situation clearly.",
-        reality: "The feeling is real. The story attached to it may not be complete.",
-        interruption: "A reaction can feel like truth before it has been tested."
-      },
-      {
-        keywords: ["overthink", "confused", "stuck", "don't know", "uncertain", "unsure", "thinking", "analyze", "analysis", "looping", "decision", "what if"],
-        name: "Analysis Loop",
-        sees: "You may be trying to think your way into certainty before taking the next clean step.",
-        reality: "More thought is not always more clarity. Sometimes clarity arrives after contact with reality.",
-        interruption: "Understanding must eventually become movement."
-      },
-      {
-        keywords: ["prove", "approval", "seen", "validated", "validation", "noticed", "respect", "liked", "accepted", "rejected", "ignored", "belong", "worth"],
-        name: "Validation Loop",
-        sees: "You may be waiting for outside confirmation before trusting the action you already know is next.",
-        reality: "Approval can inform you. It cannot authorize your life for you.",
-        interruption: "Do not hand your authorship to an audience."
-      }
-    ];
-
-    const defaultPattern = {
-      name: "No keyword match",
-      sees: "No matching words were found. This does not mean you have or do not have a pattern.",
-      reality: "Consider what was observable and what meaning you assigned.",
-      interruption: "Leave the choice open if you have not decided."
-    };
-
-    function classify(value) {
-      const text = value.toLowerCase();
-      return patterns.find((pattern) => pattern.keywords.some((keyword) => text.includes(keyword))) || defaultPattern;
+    const actionCard = document.getElementById("one-action-card");
+    const recorded = document.getElementById("recorded-card");
+    const declined = document.getElementById("acknowledged-card");
+    const error = document.getElementById("action-error");
+    function focusHeading(id) {
+      const heading = document.getElementById(id);
+      heading.focus({ preventScroll: true });
+      heading.scrollIntoView({ behavior: "instant", block: "start" });
     }
-
-    function hideOneAction() {
-      oneActionCard.hidden = true;
-      oneActionCard.style.display = "none";
+    function clearError() {
+      error.hidden = true;
+      oneAction.removeAttribute("aria-invalid");
     }
-
-    function showOneAction() {
-      oneActionCard.hidden = false;
-      oneActionCard.style.display = "block";
-    }
-
-    function resetRealityCheck() {
-      input.value = "";
+    function clearChoice() {
+      actionCard.hidden = true;
+      recorded.hidden = true;
+      declined.hidden = true;
       oneAction.value = "";
-      output.hidden = true;
-      hideOneAction();
-      recordedCard.hidden = true;
-      acknowledgedCard.hidden = true;
-      actionResult.hidden = true;
-      declineResult.hidden = true;
-      input.focus();
+      clearError();
     }
-
-    button.addEventListener("click", () => {
-      const result = classify(input.value);
-      patternName.textContent = result.name;
-      patternCopy.textContent = result.sees;
-      realityCopy.textContent = result.reality;
-      interruptionCopy.textContent = result.interruption;
-      hideOneAction();
-      recordedCard.hidden = true;
-      acknowledgedCard.hidden = true;
-      actionResult.hidden = true;
-      declineResult.hidden = true;
+    // No text inference, storage, or requests: everyone receives the same prompts.
+    document.getElementById("reality-button").addEventListener("click", () => {
+      clearChoice();
       output.hidden = false;
-      output.scrollIntoView({ behavior: "smooth", block: "start" });
+      focusHeading("reflection-heading");
     });
-
-    commitChoice.addEventListener("click", () => {
-      showOneAction();
-      recordedCard.hidden = true;
-      acknowledgedCard.hidden = true;
-      actionResult.hidden = true;
-      declineResult.hidden = true;
+    document.getElementById("commit-choice").addEventListener("click", () => {
+      clearChoice();
+      actionCard.hidden = false;
       oneAction.focus();
     });
-
-    declineChoice.addEventListener("click", () => {
-      hideOneAction();
-      recordedCard.hidden = true;
-      acknowledgedCard.hidden = false;
-      actionResult.hidden = true;
-      declineResult.hidden = false;
+    document.getElementById("decline-choice").addEventListener("click", () => {
+      clearChoice();
+      declined.hidden = false;
+      focusHeading("decline-heading");
     });
-
-    commitAction.addEventListener("click", () => {
+    document.getElementById("commit-action").addEventListener("click", () => {
       if (!oneAction.value.trim()) {
+        error.hidden = false;
+        oneAction.setAttribute("aria-invalid", "true");
         oneAction.focus();
         return;
       }
-
-      recordedCard.hidden = false;
-      acknowledgedCard.hidden = true;
-      actionResult.hidden = false;
-      declineResult.hidden = true;
+      clearError();
+      actionCard.hidden = true;
+      recorded.hidden = false;
+      declined.hidden = true;
+      focusHeading("action-heading");
     });
-
-    resetButtons.forEach((resetButton) => {
-      resetButton.addEventListener("click", resetRealityCheck);
+    oneAction.addEventListener("input", clearError);
+    document.querySelectorAll("[data-reset-check]").forEach((button) => {
+      button.addEventListener("click", () => {
+        input.value = "";
+        clearChoice();
+        output.hidden = true;
+        input.focus();
+      });
     });
   </script>
 </body>

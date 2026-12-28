@@ -26,15 +26,16 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body data-page="home">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="Reapers of Reality — home">
       <img class="brand-mark" src="assets/brand/rr-mark-forged.svg" width="40" height="40" alt="" />
       <span>REAPERS OF REALITY</span>
     </a>
 
-    <button class="menu-toggle" aria-label="Open navigation">☰</button>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="site-navigation" aria-expanded="false">☰</button>
 
-    <nav class="site-nav">
+    <nav id="site-navigation" class="site-nav" aria-label="Primary navigation">
       <a href="index.html" aria-current="page">Home</a>
       <a href="reality-check.html">Reality Check</a>
       <a href="library.html">Library</a>
@@ -46,7 +47,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <section class="hero hero-home">
       <div class="hero-copy-block">
         <p class="eyebrow">Reality Discernment &middot; Pattern Interruption</p>
@@ -67,10 +68,22 @@
         </div>
       </div>
 
-      <div class="hero-logo">
-        <picture>
-          <img src="assets/brand/reapers-homepage-truth-over-comfort.png" width="1536" height="1024" alt="Reapers of Reality — Truth Over Comfort" fetchpriority="high" />
-        </picture>
+      <div class="hero-logo interactive-marks" aria-label="Reapers identity">
+        <div class="mark-art">
+          <div class="mark-static">
+            <picture><source srcset="assets/brand/reapers-homepage-lossless-768.webp 768w, assets/brand/reapers-homepage-lossless-1024.webp 1024w, assets/brand/reapers-homepage-lossless.webp 1536w" sizes="(max-width: 768px) calc(100vw - 48px), (max-width: 1040px) 440px, (max-width: 1440px) 420px, 540px" type="image/webp" /><img class="mark-primary" src="assets/brand/reapers-homepage-truth-over-comfort.png" width="1536" height="1024" alt="Reapers of Reality - Truth Over Comfort" fetchpriority="high" /></picture>
+            <img class="mark-secondary" src="assets/brand/rr-mark-forged.svg" width="112" height="112" alt="R/R monogram" />
+            <picture><source srcset="assets/brand/fingerprint-display-lossless-256.webp 256w, assets/brand/fingerprint-display-lossless.webp 365w" sizes="(max-width: 768px) 80px, 112px" type="image/webp" /><img class="mark-fingerprint" src="assets/brand/fingerprint-forged-display.png" width="112" height="112" alt="Open fingerprint" /></picture>
+          </div>
+          <canvas id="ror-mark-canvas" tabindex="0" hidden role="group" aria-label="Interactive Reapers full logo, R/R monogram and open fingerprint" aria-describedby="mark-motion-help"></canvas>
+          
+        </div>
+        <div class="mark-controls">
+          <button id="ror-mark-pause" type="button" hidden>Play motion</button>
+          <button id="ror-mark-front" type="button" hidden>Face front</button>
+          <span id="mark-motion-help" class="mark-hint">Optional 3D artwork downloads about 3.2 MB. Static artwork works without it.</span>
+        </div>
+        <span class="mark-status" role="status" aria-live="polite"></span>
       </div>
     </section>
 
@@ -82,7 +95,7 @@
       </h2>
 
       <p class="hero-copy">
-        Every repeated pattern follows a sequence. An event occurs. Meaning is assigned. A state forms. Action follows. The outcome reinforces the next interpretation. Once the loop is visible, it becomes interruptible.
+        The Pattern Loop models one common path through repeated behavior: an event, an interpretation, a state, an action, and reinforcement. Recognizing it can create room for a different response within the conditions actually present. It does not explain every human response or place every condition under your control.
       </p>
 
       <div class="diagram-wrap">
@@ -140,7 +153,7 @@
       </h2>
 
       <p class="hero-copy">
-        Reality Check is the simplest entry point. Describe a situation, reaction, decision, or loop, and the page helps you name the active pattern and choose one concrete action.
+        Reality Check offers optional prompts for a situation, reaction, decision, or possible loop. Examine what you observed, what remains uncertain, and whether you want to name a next move.
       </p>
 
       <div class="hero-actions">
@@ -157,8 +170,8 @@
       </h2>
 
       <p class="hero-copy">
-        The Reapers of Reality library explores one philosophy from six different
-        angles. Together they move from recognizing patterns, to diagnosing what is
+        Reapers of Reality extends through books, symbolic tools, guided practice, and practical systems. The library explores one philosophy from six different
+        angles. Together they move from recognizing patterns, to examining what is
         active right now, to rebuilding identity through repeated action.
       </p>
 
@@ -200,6 +213,7 @@
   </footer>
 
   <script src="script.js"></script>
+  <script src="motion-entry.js" defer></script>
 </body>
 </html>
 
